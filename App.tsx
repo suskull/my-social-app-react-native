@@ -3,8 +3,14 @@ import { StyleSheet } from 'react-native'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { NavigationContainer } from '@react-navigation/native'
 
-import { TabNavigator } from './src/navigation/TabNavigator'
+import * as SplashScreen from 'expo-splash-screen';
+
 import { ThemeProvider } from './src/alf'
+import { AuthProvider } from './src/state/auth'
+import { RootNavigator } from './src/navigation/RootNavigator'
+
+// Prevent auto hiding splash screen during auth resolution
+SplashScreen.preventAutoHideAsync();
 
 const linking: any = {
   prefixes: ['http://localhost:8081'], // or your custom scheme like myapp://
@@ -45,10 +51,12 @@ export default function App() {
   return (
     <ThemeProvider theme="light">
       <SafeAreaProvider style={styles.container}>
-        <NavigationContainer linking={linking}>
-          <StatusBar style="dark" />
-          <TabNavigator />
-        </NavigationContainer>
+        <AuthProvider>
+          <NavigationContainer linking={linking}>
+            <StatusBar style="dark" />
+            <RootNavigator />
+          </NavigationContainer>
+        </AuthProvider>
       </SafeAreaProvider>
     </ThemeProvider>
   )
